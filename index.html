@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flip Clock Pro - Premium Themes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700&family=Oswald:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            /* BLUE THEME (Retro Desk) */
+            --bg-color: #121212;
+            --frame-display: flex;
+            --frame-color: #3b82f6;
+            --display-bg: #000000;
+            --inner-shadow: inset 0 0 2.5vw rgba(0, 0, 0, 1);
+            --card-bg-top: #303030;
+            --card-bg-bottom: #242424;
+            --card-text: #e0e0e0;
+            --card-shadow: rgba(0, 0, 0, 0.3);
+            --separator-color: #999;
+            --leg-display: flex;
+            --leg-color: #666;
+            --leg-gradient: linear-gradient(to right, #404040, #666, #404040);
+            --reflection: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 25%, transparent 45%);
+            --frame-shadow: 0 2vw 5vw rgba(0, 0, 0, 0.5), inset 0 0.2vw 0.5vw rgba(255, 255, 255, 0.2), inset 0 -0.5vw 1vw rgba(0, 0, 0, 0.2);
+            --border-color: #222;
+            --control-text: #888;
+            --active-red: #ff5555;
+            --card-grain: none;
+            /* No texture by default */
+
+            /* Sizing */
+            --card-width: 14vw;
+            --card-height: 21vw;
+            --card-font: 16vw;
+            --sep-font: 13vw;
+            --sec-font: 3.2vw;
+            --sec-bottom: 0.8vw;
+            --sec-right: 0.8vw;
+        }
+
+        [data-theme="black"] {
+            /* BLACK THEME (Minimalist Fliqlo) */
+            --bg-color: #000000;
+            --frame-display: block;
+            --frame-color: transparent;
+            --display-bg: transparent;
+            --inner-shadow: none;
+            --card-bg-top: #252525;
+            --card-bg-bottom: #111111;
+            --card-text: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.8);
+            --separator-color: #666666;
+            --leg-display: none;
+            --reflection: none;
+            --frame-shadow: none;
+            --border-color: transparent;
+            --control-text: #444;
+            --active-red: #ff3333;
+
+            /* Sizing */
+            --card-width: 20vw;
+            --card-height: 30vw;
+            --card-font: 23vw;
+            --sep-font: 13.5vw;
+            --sec-font: 4.5vw;
+            --sec-bottom: 0.8vw;
+            --sec-right: 0.8vw;
+        }
+
+        [data-theme="yellow"] {
+            /* YELLOW THEME (Twemco style) */
+            --bg-color: #121212;
+            /* Dark Background */
+            --frame-display: flex;
+            --frame-color: #ffcc00;
+            --display-bg: #ffcc00;
+            --inner-shadow: inset 0 0.5vw 3vw rgba(0, 0, 0, 0.1);
+            --card-bg-top: #2d2d2d;
+            --card-bg-bottom: #1a1a1a;
+            --card-text: #ffffff;
+            --card-shadow: rgba(0, 0, 0, 0.4);
+            --separator-color: rgba(255, 255, 255, 0.6);
+            /* 40% Lower Opacity */
+            --leg-display: flex;
+            --leg-color: #666;
+            --leg-gradient: linear-gradient(to right, #404040, #666, #404040);
+            --reflection: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 25%, transparent 45%);
+            --frame-shadow: 0 2vw 5vw rgba(0, 0, 0, 0.1), inset 0 0.5vw 1vw rgba(255, 255, 255, 0.4), inset 0 -0.5vw 1vw rgba(0, 0, 0, 0.1);
+            --border-color: #e6b800;
+            --control-text: #666;
+            --active-red: #ffcc00;
+            /* Visible yellow text on black button */
+            --card-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+
+            /* Sizing (back to standard) */
+            --card-width: 14vw;
+            --card-height: 21vw;
+            --card-font: 16vw;
+            --sep-font: 13vw;
+            --sec-font: 3.2vw;
+            --sec-bottom: 0.8vw;
+            --sec-right: 0.8vw;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            transition: background-color 0.5s;
+        }
+
+        .clock-wrapper {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: fit-content;
+        }
+
+        .clock-container {
+            position: relative;
+            background-color: var(--frame-color);
+            width: fit-content;
+            padding: 2.5vw;
+            border-radius: 4vw;
+            box-sizing: border-box;
+            box-shadow: var(--frame-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+            border: 1px solid var(--border-color);
+            transition: all 0.5s ease-in-out;
+        }
+
+        .display-area {
+            position: relative;
+            width: 100%;
+            background-color: var(--display-bg);
+            border-radius: 2vw;
+            padding: 3vw;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1.5vw;
+            box-shadow: var(--inner-shadow);
+            border: 0.3vw solid var(--border-color);
+            overflow: visible;
+            transition: all 0.5s ease-in-out;
+        }
+
+        [data-theme="black"] .display-area {
+            padding: 0;
+        }
+
+        .display-area::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--reflection);
+            border-radius: 2vw;
+            pointer-events: none;
+            z-index: 20;
+            transition: opacity 0.5s;
+        }
+
+        .legs {
+            position: absolute;
+            bottom: -0.8vw;
+            /* Shorter protrusion for stability */
+            width: 100%;
+            display: var(--leg-display);
+            justify-content: space-between;
+            padding: 0 8vw;
+            box-sizing: border-box;
+            z-index: 1;
+        }
+
+        .leg {
+            width: 2vw;
+            height: 1.8vw;
+            /* Shorter height */
+            background: var(--leg-color);
+            border-radius: 0 0 1vw 1vw;
+            box-shadow: 0 0.3vw 0.6vw rgba(0, 0, 0, 0.3);
+            background: var(--leg-gradient);
+            transition: all 0.5s;
+        }
+
+        .group {
+            display: flex;
+            gap: 1vw;
+        }
+
+        .card {
+            position: relative;
+            width: var(--card-width);
+            height: var(--card-height);
+            background-color: var(--card-bg-bottom);
+            border-radius: 1vw;
+            font-size: var(--card-font);
+            font-weight: 700;
+            color: var(--card-text);
+            line-height: var(--card-height);
+            text-align: center;
+            perspective: 1500px;
+            box-shadow: 0 0.5vw 1.5vw var(--card-shadow);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .top,
+        .bottom,
+        .top-flip,
+        .bottom-flip {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            overflow: hidden;
+            background-color: var(--card-bg-bottom);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-sizing: border-box;
+        }
+
+        .top,
+        .top-flip {
+            top: 0;
+            border-top-left-radius: 1vw;
+            border-top-right-radius: 1vw;
+            background: var(--card-grain), linear-gradient(to bottom, var(--card-bg-top) 0%, var(--card-bg-bottom) 100%);
+            border-bottom: 2px solid rgba(0, 0, 0, 0.5);
+            display: block;
+        }
+
+        .bottom,
+        .bottom-flip {
+            bottom: 0;
+            border-bottom-left-radius: 1vw;
+            border-bottom-right-radius: 1vw;
+            line-height: 0;
+            background: var(--card-grain), linear-gradient(to top, var(--card-bg-top) 0%, var(--card-bg-bottom) 100%);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: block;
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 5;
+            transform: translateY(-50%);
+        }
+
+        .top-flip {
+            z-index: 2;
+            transform-origin: bottom;
+        }
+
+        .bottom-flip {
+            z-index: 1;
+            transform-origin: top;
+            transform: rotateX(90deg);
+        }
+
+        .card.flipping .top-flip {
+            animation: flip-top 0.3s ease-in forwards;
+        }
+
+        .card.flipping .bottom-flip {
+            animation: flip-bottom 0.3s ease-out 0.3s forwards;
+        }
+
+        @keyframes flip-top {
+            0% {
+                transform: rotateX(0deg);
+            }
+
+            100% {
+                transform: rotateX(-90deg);
+            }
+        }
+
+        @keyframes flip-bottom {
+            0% {
+                transform: rotateX(90deg);
+            }
+
+            100% {
+                transform: rotateX(0deg);
+            }
+        }
+
+        .separator {
+            font-family: 'Oswald', sans-serif;
+            font-size: var(--sep-font);
+            color: var(--separator-color);
+            font-weight: 700;
+            margin-top: -1.5vw;
+            text-shadow: 0 0.4vw 1vw var(--card-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 4vw;
+            transition: all 0.5s ease-in-out;
+        }
+
+        #mini-seconds {
+            position: absolute;
+            right: var(--sec-right);
+            bottom: var(--sec-bottom);
+            font-size: var(--sec-font);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            color: var(--control-text);
+            font-variant-numeric: tabular-nums;
+            display: none;
+            line-height: 1;
+            text-align: center;
+            z-index: 30;
+            /* Above card flips */
+            transition: all 0.5s ease-in-out;
+            opacity: 0.8;
+        }
+
+        /* Controls */
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        body:hover .controls {
+            opacity: 1;
+        }
+
+        /* Theme Selectors (Small Flip Cards) */
+        .theme-selectors {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .theme-btn {
+            position: relative;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            /* Circular for a premium picker look */
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: row;
+            /* 1-tier horizontal split */
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.15);
+            border-color: #fff;
+        }
+
+        .theme-btn.active {
+            border-color: #fff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        }
+
+        .theme-btn .t-chip {
+            flex: 1;
+            height: 100%;
+        }
+
+        .btn-blue .t-chip:first-child {
+            background: #3b82f6;
+        }
+
+        .btn-blue .t-chip:last-child {
+            background: #242424;
+        }
+
+        .btn-black .t-chip:first-child {
+            background: #252525;
+        }
+
+        .btn-black .t-chip:last-child {
+            background: #000000;
+        }
+
+        .btn-yellow .t-chip:first-child {
+            background: #ffcc00;
+        }
+
+        .btn-yellow .t-chip:last-child {
+            background: #1a1a1a;
+        }
+
+        .btn-main {
+            background: rgba(255, 255, 255, 0.1);
+            border: 0.5px solid rgba(255, 255, 255, 0.15);
+            /* 50% Thinner border */
+            color: var(--control-text);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-main:hover {
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Specialized Mode Toggle Style */
+        #mode-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.4);
+            color: #fff;
+            padding: 8px 12px;
+            min-width: 44px;
+        }
+
+        #mode-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        #mode-toggle svg {
+            width: 20px;
+            height: 20px;
+            stroke-width: 2.5;
+        }
+
+        .time-input {
+            width: 50px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 0.5px solid rgba(255, 255, 255, 0.1);
+            /* Thinner border */
+            color: #fff;
+            padding: 5px;
+            border-radius: 5px;
+            text-align: center;
+            appearance: textfield;
+            /* Firefox */
+        }
+
+        .time-input::-webkit-outer-spin-button,
+        .time-input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            /* Chrome, Safari, etc. */
+            margin: 0;
+        }
+
+        /* Alarm UI */
+        #alarm-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            flex-direction: column;
+            gap: 4vw;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+        }
+
+        .flip-message {
+            position: relative;
+            width: 76vw;
+            height: 20vw;
+            background-color: #1a1a1a;
+            border-radius: 2vw;
+            color: #fff;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 15vw;
+            line-height: 20vw;
+            text-align: center;
+            box-shadow: 0 2vw 5vw rgba(0, 0, 0, 0.5);
+            animation: pulse-flip 0.8s infinite alternate;
+            padding: 0 8vw;
+            box-sizing: border-box;
+        }
+
+        .flip-btn {
+            width: 25vw;
+            height: 10vw;
+            background-color: #000;
+            border-radius: 1vw;
+            color: var(--active-red);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 6vw;
+            line-height: 10vw;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 1vw 2vw rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes pulse-flip {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes shake {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            10%,
+            30%,
+            50%,
+            70%,
+            90% {
+                transform: translateX(-12px);
+            }
+
+            20%,
+            40%,
+            60%,
+            80% {
+                transform: translateX(12px);
+            }
+        }
+
+        .shake {
+            animation: shake 0.5s cubic-bezier(.36, .07, .19, .97) both infinite;
+        }
+
+        @keyframes alarm-bg {
+
+            0%,
+            100% {
+                background-color: var(--bg-color);
+            }
+
+            50% {
+                background-color: #b30000;
+            }
+        }
+
+        body.alarm-active {
+            animation: alarm-bg 1s infinite;
+        }
+    </style>
+</head>
+
+<body data-theme="blue">
+
+    <div class="clock-wrapper" id="main-wrapper">
+        <div class="clock-container">
+            <div class="display-area" id="clock">
+                <div class="group">
+                    <div class="card">
+                        <div class="top">0</div>
+                        <div class="bottom">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="top">0</div>
+                        <div class="bottom">0</div>
+                    </div>
+                </div>
+                <div class="separator">:</div>
+                <div class="group">
+                    <div class="card">
+                        <div class="top">0</div>
+                        <div class="bottom">0</div>
+                    </div>
+                    <div class="card">
+                        <div class="top">0</div>
+                        <div class="bottom">0</div>
+                        <div id="mini-seconds">00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="legs">
+            <div class="leg"></div>
+            <div class="leg"></div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <div class="theme-selectors">
+            <div class="theme-btn btn-blue active" onclick="setTheme('blue')">
+                <div class="t-chip"></div>
+                <div class="t-chip"></div>
+            </div>
+            <div class="theme-btn btn-black" onclick="setTheme('black')">
+                <div class="t-chip"></div>
+                <div class="t-chip"></div>
+            </div>
+            <div class="theme-btn btn-yellow" onclick="setTheme('yellow')">
+                <div class="t-chip"></div>
+                <div class="t-chip"></div>
+            </div>
+        </div>
+
+        <div id="timer-controls" style="display: none; gap: 10px; align-items: center;">
+            <input type="number" id="input-min" placeholder="MM" min="0" max="59" class="time-input">
+            <span style="color:var(--control-text)">:</span>
+            <input type="number" id="input-sec" placeholder="SS" min="0" max="59" class="time-input">
+            <button class="btn-main" onclick="startTimer()">Start</button>
+            <button class="btn-main" onclick="pauseTimer()">Pause</button>
+            <button class="btn-main" onclick="resetTimer()">Reset</button>
+        </div>
+        <button class="btn-main" id="mode-toggle" onclick="toggleMode()" title="Toggle Mode">
+            <!-- Clock Icon SVG (Initial) -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+        </button>
+        <button class="btn-main" onclick="toggleSeconds()">Sec</button>
+        <button class="btn-main" onclick="toggleFullScreen()">Full</button>
+    </div>
+
+    <div id="alarm-overlay">
+        <div class="flip-message">TIME'S UP</div>
+        <div class="flip-btn" onclick="stopAlarm()">STOP</div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        const miniSeconds = document.getElementById('mini-seconds');
+        const timerControls = document.getElementById('timer-controls');
+        const modeToggle = document.getElementById('mode-toggle');
+        const inputMin = document.getElementById('input-min');
+        const inputSec = document.getElementById('input-sec');
+        const alarmOverlay = document.getElementById('alarm-overlay');
+        const mainWrapper = document.getElementById('main-wrapper');
+
+        let mode = 'clock';
+        let timerInterval = null;
+        let remainingTime = 0;
+        let isRunning = false;
+        let audioCtx = null;
+        let alarmInterval = null;
+
+        function setTheme(theme) {
+            document.body.setAttribute('data-theme', theme);
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.btn-${theme}`).classList.add('active');
+            stopAlarm();
+        }
+
+        function onInputChange() {
+            if (isRunning) return;
+            let min = parseInt(inputMin.value) || 0;
+            let sec = parseInt(inputSec.value) || 0;
+            if (min > 59) { min = 59; inputMin.value = 59; }
+            if (sec > 59) { sec = 59; inputSec.value = 59; }
+            remainingTime = min * 60 + sec;
+            updateTimerDisplay();
+        }
+
+        inputMin.addEventListener('input', onInputChange);
+        inputSec.addEventListener('input', onInputChange);
+
+        function flip(card, newVal) {
+            const top = card.querySelector('.top');
+            const bottom = card.querySelector('.bottom');
+            const currVal = top.innerText;
+            if (currVal === newVal.toString()) return;
+            const topFlip = document.createElement('div');
+            topFlip.className = 'top-flip'; topFlip.innerText = currVal;
+            const bottomFlip = document.createElement('div');
+            bottomFlip.className = 'bottom-flip'; bottomFlip.innerText = newVal;
+            card.appendChild(topFlip); card.appendChild(bottomFlip);
+            top.innerText = newVal; card.classList.add('flipping');
+            setTimeout(() => {
+                bottom.innerText = newVal;
+                topFlip.remove(); bottomFlip.remove();
+                card.classList.remove('flipping');
+            }, 600);
+        }
+
+        function tick() {
+            if (mode === 'clock') {
+                const now = new Date();
+                const h = String(now.getHours()).padStart(2, '0');
+                const m = String(now.getMinutes()).padStart(2, '0');
+                const s = String(now.getSeconds()).padStart(2, '0');
+                flip(cards[0], h[0]); flip(cards[1], h[1]);
+                flip(cards[2], m[0]); flip(cards[3], m[1]);
+                if (miniSeconds.style.display === 'block') miniSeconds.innerText = s;
+            }
+        }
+
+        function updateTimerDisplay() {
+            const min = Math.floor(remainingTime / 60);
+            const sec = remainingTime % 60;
+            const mStr = String(min).padStart(2, '0');
+            const sStr = String(sec).padStart(2, '0');
+            flip(cards[0], mStr[0]); flip(cards[1], mStr[1]);
+            flip(cards[2], sStr[0]); flip(cards[3], sStr[1]);
+        }
+
+        function toggleSeconds() {
+            miniSeconds.style.display = miniSeconds.style.display === 'block' ? 'none' : 'block';
+            if (mode === 'clock') tick();
+        }
+
+        function toggleMode() {
+            stopAlarm();
+            const clockIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>`;
+            const timerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 12 12 14 12"></polyline><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="M20 12h2"></path><path d="M2 12h2"></path></svg>`;
+
+            if (mode === 'clock') {
+                mode = 'timer';
+                modeToggle.innerHTML = clockIcon; // Show icon to switch back to clock
+                timerControls.style.display = 'flex';
+                inputMin.value = ''; inputSec.value = '05'; onInputChange();
+            } else {
+                mode = 'clock';
+                modeToggle.innerHTML = timerIcon; // Show icon to switch to timer
+                timerControls.style.display = 'none'; pauseTimer(); tick();
+            }
+        }
+
+        function startTimer() {
+            if (isRunning || remainingTime <= 0) return;
+            isRunning = true; inputMin.disabled = true; inputSec.disabled = true;
+            timerInterval = setInterval(() => {
+                if (remainingTime > 0) { remainingTime--; updateTimerDisplay(); }
+                else { triggerAlarm(); pauseTimer(); }
+            }, 1000);
+        }
+
+        function pauseTimer() { isRunning = false; clearInterval(timerInterval); inputMin.disabled = false; inputSec.disabled = false; }
+        function resetTimer() { stopAlarm(); pauseTimer(); remainingTime = 0; inputMin.value = ''; inputSec.value = ''; updateTimerDisplay(); }
+
+        function triggerAlarm() {
+            document.body.classList.add('alarm-active'); mainWrapper.classList.add('shake');
+            alarmOverlay.style.display = 'flex'; playAlarmSound();
+        }
+        function stopAlarm() {
+            document.body.classList.remove('alarm-active'); mainWrapper.classList.remove('shake');
+            alarmOverlay.style.display = 'none';
+            if (audioCtx) { audioCtx.close(); audioCtx = null; }
+            if (alarmInterval) { clearInterval(alarmInterval); alarmInterval = null; }
+        }
+
+        function playAlarmSound() {
+            if (audioCtx) return;
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+            const scheduleNote = (freq, time, type = 'sine', volume = 0.2, duration = 2.0) => {
+                const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+                osc.type = type; osc.frequency.setValueAtTime(freq, time);
+                gain.gain.setValueAtTime(0, time); gain.gain.linearRampToValueAtTime(volume, time + 0.1);
+                gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+                osc.connect(gain); gain.connect(audioCtx.destination);
+                osc.start(time); osc.stop(time + duration);
+            };
+            const playOrchestralChime = () => {
+                const t = audioCtx.currentTime;
+                scheduleNote(130.81, t, 'triangle', 0.15, 3); scheduleNote(261.63, t + 0.1, 'sine', 0.2, 2.5);
+                scheduleNote(329.63, t + 0.2, 'sine', 0.15, 2.2); scheduleNote(392.00, t + 0.3, 'triangle', 0.1, 2.0);
+                scheduleNote(523.25, t + 0.4, 'sine', 0.05, 1.8); scheduleNote(659.25, t + 0.5, 'triangle', 0.03, 1.5);
+            };
+            playOrchestralChime(); alarmInterval = setInterval(playOrchestralChime, 3000);
+        }
+
+        setInterval(tick, 1000); tick();
+        function toggleFullScreen() { if (!document.fullscreenElement) document.documentElement.requestFullscreen(); else document.exitFullscreen(); }
+    </script>
+</body>
+
+</html>
